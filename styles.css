@@ -1,0 +1,469 @@
+/* CSS Custom Properties */
+:root {
+    --rose-pink: #ffb3d9;
+    --deep-rose: #ff69b4;
+    --soft-pink: #ffe4f0;
+    --dark-rose: #c2185b;
+    --gold: #ffd700;
+    --white: #ffffff;
+    --light-gold: #fff8dc;
+    
+    --font-heading: 'Playfair Display', serif;
+    --font-script: 'Dancing Script', cursive;
+    --font-body: 'Poppins', sans-serif;
+    
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background: linear-gradient(135deg, var(--soft-pink) 0%, var(--rose-pink) 50%, var(--deep-rose) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+    color: var(--dark-rose);
+}
+
+/* Animated Background Gradient */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg,
+        var(--soft-pink) 0%,
+        var(--rose-pink) 30%,
+        var(--deep-rose) 60%,
+        var(--dark-rose) 100%
+    );
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    z-index: -1;
+    opacity: 0.9;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* Floating Petals */
+.petals-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.petal {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.6;
+    animation: floatUp 15s infinite linear;
+    will-change: transform;
+}
+
+.petal-1 { left: 10%; animation-delay: 0s; animation-duration: 12s; }
+.petal-2 { left: 20%; animation-delay: 2s; animation-duration: 14s; }
+.petal-3 { left: 30%; animation-delay: 4s; animation-duration: 13s; }
+.petal-4 { left: 40%; animation-delay: 1s; animation-duration: 15s; }
+.petal-5 { left: 50%; animation-delay: 3s; animation-duration: 12s; }
+.petal-6 { left: 60%; animation-delay: 5s; animation-duration: 14s; }
+.petal-7 { left: 70%; animation-delay: 2.5s; animation-duration: 13s; }
+.petal-8 { left: 80%; animation-delay: 4.5s; animation-duration: 15s; }
+.petal-9 { left: 90%; animation-delay: 1.5s; animation-duration: 12s; }
+.petal-10 { left: 15%; animation-delay: 6s; animation-duration: 14s; }
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 4rem 1rem;
+    margin-bottom: 3rem;
+}
+
+.title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    font-weight: 700;
+    color: var(--white);
+    text-shadow: 3px 3px 6px rgba(194, 24, 91, 0.3),
+                 0 0 20px rgba(255, 255, 255, 0.5);
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+}
+
+.name {
+    font-family: var(--font-script);
+    font-size: clamp(2rem, 6vw, 4rem);
+    font-weight: 700;
+    color: var(--gold);
+    text-shadow: 2px 2px 4px rgba(194, 24, 91, 0.4),
+                 0 0 15px rgba(255, 215, 0, 0.6);
+    margin-bottom: 0.5rem;
+    animation: nameGlow 3s ease-in-out infinite;
+}
+
+@keyframes nameGlow {
+    0%, 100% {
+        text-shadow: 2px 2px 4px rgba(194, 24, 91, 0.4),
+                     0 0 15px rgba(255, 215, 0, 0.6);
+    }
+    50% {
+        text-shadow: 2px 2px 4px rgba(194, 24, 91, 0.4),
+                     0 0 25px rgba(255, 215, 0, 0.9),
+                     0 0 35px rgba(255, 215, 0, 0.5);
+    }
+}
+
+.date {
+    font-family: var(--font-body);
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: var(--white);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+    opacity: 0.9;
+}
+
+.subtitle {
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: var(--white);
+    font-weight: 300;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto;
+    text-shadow: 1px 1px 3px rgba(194, 24, 91, 0.2);
+}
+
+/* Fade-in Animations */
+.fade-in {
+    animation: fadeIn 1s ease-out forwards;
+    opacity: 0;
+}
+
+.fade-in-delay-1 {
+    animation: fadeIn 1s ease-out 0.5s forwards;
+    opacity: 0;
+}
+
+.fade-in-delay-2 {
+    animation: fadeIn 1s ease-out 1s forwards;
+    opacity: 0;
+}
+
+.fade-in-delay-3 {
+    animation: fadeIn 1s ease-out 1.5s forwards;
+    opacity: 0;
+}
+
+.fade-in-delay-4 {
+    animation: fadeIn 1s ease-out 2s forwards;
+    opacity: 0;
+}
+
+.fade-in-delay-5 {
+    animation: fadeIn 1s ease-out 2.5s forwards;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Rose Garden Section */
+.rose-garden {
+    padding: 2rem 1rem;
+    margin-bottom: 3rem;
+}
+
+.garden-title {
+    text-align: center;
+    font-family: var(--font-script);
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--white);
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(194, 24, 91, 0.3);
+}
+
+.years-message {
+    text-align: center;
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: var(--gold);
+    margin-bottom: 2rem;
+    font-weight: 500;
+    text-shadow: 1px 1px 3px rgba(194, 24, 91, 0.4);
+    font-style: italic;
+}
+
+.roses-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 2rem;
+    justify-items: center;
+    align-items: center;
+}
+
+/* Rose Styling */
+.rose {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+    font-size: 4rem;
+    cursor: pointer;
+    transition: var(--transition-bounce);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: drop-shadow(0 4px 8px rgba(194, 24, 91, 0.3));
+    animation: roseFloat 3s ease-in-out infinite;
+}
+
+.rose:nth-child(odd) {
+    animation-delay: 0.5s;
+}
+
+.rose:hover {
+    transform: scale(1.2) rotate(5deg);
+    filter: drop-shadow(0 8px 16px rgba(194, 24, 91, 0.5))
+            drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+}
+
+.rose:active {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+@keyframes roseFloat {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Message Overlay */
+.message-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(194, 24, 91, 0.85);
+    backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.message-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+.message-box {
+    background: var(--white);
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3),
+                0 0 40px rgba(255, 215, 0, 0.3);
+    transform: scale(0.8);
+    animation: messagePopIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.message-overlay.active .message-box {
+    transform: scale(1);
+}
+
+@keyframes messagePopIn {
+    from {
+        transform: scale(0.8) translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+    }
+}
+
+.close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: var(--dark-rose);
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: var(--transition-smooth);
+    line-height: 1;
+}
+
+.close-btn:hover {
+    background: var(--rose-pink);
+    transform: rotate(90deg);
+}
+
+.message-text {
+    font-family: var(--font-script);
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+    color: var(--dark-rose);
+    text-align: center;
+    line-height: 1.6;
+    margin-top: 1rem;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-top: 3rem;
+}
+
+.footer p {
+    font-family: var(--font-body);
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    color: var(--white);
+    opacity: 0.9;
+}
+
+.heart {
+    display: inline-block;
+    animation: heartbeat 1.5s ease-in-out infinite;
+    font-size: 1.2em;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+    25% {
+        transform: scale(1.2);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    .hero {
+        padding: 2rem 1rem;
+    }
+    
+    .roses-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        padding: 1rem;
+        max-width: 100%;
+    }
+    
+    .rose {
+        width: 100px;
+        height: 100px;
+        font-size: 3rem;
+    }
+    
+    .message-box {
+        padding: 2rem 1.5rem;
+    }
+    
+    .petal {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .roses-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        max-width: 100%;
+    }
+    
+    .rose {
+        width: 80px;
+        height: 80px;
+        font-size: 2.5rem;
+    }
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Selection Color */
+::selection {
+    background: var(--rose-pink);
+    color: var(--white);
+}
